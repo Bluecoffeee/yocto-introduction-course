@@ -1,0 +1,11 @@
+CROSS_COMPILE=/home/serg/workspace/embedded/aarch64--glibc--stable-2026.08-1/bin/aarch64-linux-
+aarch64-linux-gcc.br_real (toolchains.bootlin.com 2026.08-1) 15.3.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+rm -f hello libmessage.so *.o
+/home/serg/workspace/embedded/aarch64--glibc--stable-2026.08-1/bin/aarch64-linux-gcc -Wall -Wextra -Werror  -fPIC -o message.o -c message.c
+/home/serg/workspace/embedded/aarch64--glibc--stable-2026.08-1/bin/aarch64-linux-gcc -Wall -Wextra -Werror  -shared -o libmessage.so message.o
+/home/serg/workspace/embedded/aarch64--glibc--stable-2026.08-1/bin/aarch64-linux-gcc -o hello main.c -L. -lmessage -Wl,-rpath,'$ORIGIN'
+Build exit status: 0
